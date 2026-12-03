@@ -30,14 +30,16 @@
 
 ## 2. Log & HLG 专属 HEVC 硬件编码参数
 
-仅在 **S-Log2、S-Log3 与 HLG** 模式下动态启用更高精度的量化与去块滤波参数（**原始模式 Original 100% 保持原厂参数**）：
+**原厂原始模式（Original）本身已开启 HEVC 硬件去块滤波（DBLK）**，默认参数为 `DBLK Beta/TC OffsetDiv2 = +3 / +2`（即实际偏移 `+6 / +4`）、`Cb/Cr QP Offset = +1 / +1`、`Init QP = 20 (4K) / 24 (FHD) / 25 (IBP)`。
 
-| 参数 | 目标模块 | 原始模式 | Log / HLG（R78） | 实际效果 |
+在 **S-Log2、S-Log3 与 HLG** 模式下，`libmmfmodules.so` 会动态切换到更高精度的量化与去块滤波参数（**原始模式 Original 100% 保持原厂 `libmmfmodules.so` 参数**）：
+
+| 参数 | 目标模块 | 原始模式（原厂默认） | Log / HLG | 实际效果 |
 |---|---|---|---|---|
-| `h_CB_QP_Offset` / `h_CR_QP_Offset` | `libmmfmodules.so` | `0 / 0` | **`-4 / -4`** | 提高色度分量量化精度，增强后期拉饱和度后的色彩细腻度 |
-| `slice_qp_delta`（Init QP 偏置） | `libmmfmodules.so` | `0` | **`-6`** | 降低初始帧与暗部量化步长，平滑高光与暗部灰阶过渡 |
-| `DBLK beta / tc div2`（去块滤波） | `libmmfmodules.so` | `0 / 0` | **`+6 / +6`** | 有效平滑 HEVC 块边界，提升暗部纯净度 |
-| `rc_min_qp`（最小 QP 下限） | `enc_m4.bin` | `6` | **`4`** | 配合 `-4` 色度偏移实现更高精度的低噪暗部编码 |
+| `h_CB_QP_Offset` / `h_CR_QP_Offset` | `libmmfmodules.so` | **`+1 / +1`** | **`-4 / -4`** | 取消原厂色度 `+1` 惩罚并进一步细化色度量化精度（比亮度细 1.59 倍），增强后期拉饱和度后的色彩细腻度 |
+| `slice_qp`（`h_Init_QP`） | `libmmfmodules.so` | **`20` (4K) / `24` (FHD) / `25` (IBP)** | **统一 `-6`**（`14 / 18 / 19`） | 降低初始帧与最大 QP 区间，平滑高光与暗部灰阶过渡 |
+| `h_DBLK_Beta / TC_OffsetDiv2`（去块滤波） | `libmmfmodules.so` | **已开启：`+3 / +2`**（偏移 `+6 / +4`） | **`+6 / +6`**（偏移 `+12 / +12`） | 在 Log/HLG 更低 `QP_Y / QP_c` 下保持硬件去块滤波有效激活，消除平坦灰阶暗部块边界 |
+| `rc_min_qp`（码控最小 QP 下限） | `enc_m4.bin` | **`6`** | **`4`** | 配合 `-4` 色度偏移（确保 `QP_c ≥ 0` 不下溢）实现更高精度的低噪暗部编码 |
 
 ---
 
