@@ -29,9 +29,9 @@
    - Adds a native **Log Settings** submenu in the Video menu with **Original**, **S-Log2 (S-Gamut)** (base ISO 800, expanded highlight dynamic range), **S-Log3 (S-Gamut3.Cine)** (base ISO 800), and **HLG (BT.2020)** (base ISO 200). Directly compatible with official Sony technical LUTs.
    - Adds a real-time **Sharpness** slider (`-7` to `+7`, default `-7` off) for cleaner grading.
    - Optimized color, noise reduction, white balance, lens shading, smooth mode switching, and reliable autofocus in Log/HLG modes.
-2. **Video Auto ISO Range (800–25600) & Smooth Auto Exposure**
+2. **Video Auto ISO Range (800–25600)**
    - Adds an independent **Auto ISO Range** cap (`800–25600`, default `6400`) in the Video menu without affecting still photo settings.
-   - Expands Manual Video ISO up to **25600** (menus, hotkeys, and physical dial) and smooths Movie P auto-exposure transitions in Log modes.
+   - Expands Manual Video ISO up to **25600** (menus, hotkeys, and physical dial).
 3. **In-Body Pixel Mapping (with Factory Restore)**
    - Adds **Setup → Pixel Mapping** (below Sensor Cleaning) to run guided VFPN & dead-pixel remapping (~3–6 minutes with the body cap attached) while keeping all personal settings intact.
    - Automatically saves a permanent factory backup before the first run so you can restore factory calibration at any time.
@@ -49,7 +49,7 @@
 1. Download **`NX1.bin`** from the [Releases page](https://github.com/XiaKK0430/nx1-openfw/releases/tag/v1.42-r78).
 2. Make sure your battery is **≥ 50%** charged and copy **`NX1.bin`** to the root directory of an SD card (≥ 1 GB free).
 3. Insert the SD card into your NX1 and go to **MENU → Setup → Device Information → Software Update → Body Firmware Update → Yes**.
-4. Wait **4–6 minutes** while the camera updates and reboots twice (do not power off or remove the battery/card). Once back on liveview, delete `NX1.bin` from the SD card.
+4. Wait **2–3 minutes** while the camera updates (the screen will go black for a while and the camera will reboot automatically — do not power off or remove the battery/card). Once back on liveview, delete `NX1.bin` from the SD card.
 
 ---
 
