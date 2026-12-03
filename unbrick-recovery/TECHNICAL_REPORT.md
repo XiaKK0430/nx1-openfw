@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-- **A live-verified no-disassembly recovery path exists in the stock bootloader: holding Full Shutter + EVF + Wi-Fi + Top-LCD Backlight on power-on selects `rImage` before normal Linux starts.** The branch and GPIO tests are observed machine code (`0x020035e4..0x0200364c`), and the physical four-button sequence has been confirmed working on-camera. This recovers **Linux/kernel/RTOS/RootFS soft-bricks**, but is not a remedy for damaged eMMC `boot0`/`boot1` areas and automatically repartitions/reflashes without confirmation.
+- **A live-verified no-disassembly recovery path exists in the stock bootloader: holding Full Shutter + EVF + Wi-Fi + Top-LCD Backlight on power-on selects `rImage` before normal Linux starts.** The branch and GPIO tests are observed machine code (`0x020035e4..0x0200364c`), and on a live NX1 camera it displays the blue `Recovery Mode` screen prompting the user to hold down the shutter button to proceed (`F/W Check` → `Update` → `Update Finish`). This recovers **Linux/kernel/RTOS/RootFS soft-bricks**, though it is not a remedy for damaged eMMC `boot0`/`boot1` areas.
 - **A genuine Boot-ROM-compatible `downloader.bin` has not been recovered or constructed.** The similarly named `sbootloader.bin` (`21,308` bytes) found inside the updater initramfs is real, but its equivalence to the factory service downloader is **not established**. Never rename `sbootloader.bin` to `downloader.bin`.
 - **Stock kernel `#1456` supports loadable modules, `/dev/mem`, and `/dev/kmem`, while stock `kexec` is unavailable (`-ENOSYS`).**
 
