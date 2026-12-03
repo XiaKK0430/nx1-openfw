@@ -1,0 +1,420 @@
+{
+  "package": "nx1-unified-r78-15d989a1.bin",
+  "sha256": "4f78021e926e8468ab795fc1e3fe06b8ac0cc6edc21389b7efb4f15e7a04da26",
+  "bytes": 410608372,
+  "source_sha256": "87277985ddacd9b73b99353dd850daf95883dd96997b74883b1af9668b923c8f",
+  "rtos_sha256": "15d989a13fafd96c9b66deed3f0a6e06744a774563f66df308ee3bbce7b16b7a",
+  "rootfs_sha256": "f95f84d39beb7cdc16a7a79097be4461c910edbffa4bca3f67c82e2bae9329d3",
+  "ooc_meta": {
+    "sl2_matrix_q8": [
+      145,
+      88,
+      23,
+      20,
+      204,
+      32,
+      6,
+      28,
+      222
+    ],
+    "ooc_main_bytes": 524,
+    "ooc_main_cap": 524,
+    "ooc_snap_bytes": 28,
+    "ooc_snap_cap": 28,
+    "ae_af2_bypass_bytes": 56,
+    "ae_af2_bypass_cap": 56,
+    "ooc_svtv_bytes": 124,
+    "ooc_svtv_cap": 124,
+    "ooc_helper_bytes": 248,
+    "ooc_helper_cap": 248,
+    "ooc_bias_bytes": 84,
+    "ooc_bias_cap": 84,
+    "ooc_bias2_bytes": 64,
+    "ooc_bias2_cap": 68,
+    "damp_fix_bytes": 88,
+    "damp_fix_cap": 88,
+    "ae_av_bytes": 44,
+    "ae_av_cap": 48,
+    "ae_hyst_bytes": 56,
+    "ae_hyst_cap": 56,
+    "ae_af_bypass_bytes": 48,
+    "ae_af_bypass_cap": 48,
+    "ae_slew1_bytes": 48,
+    "ae_slew1_cap": 48,
+    "ae_slew2_bytes": 48,
+    "ae_slew2_cap": 48,
+    "ae_slew3_bytes": 48,
+    "ae_slew3_cap": 48,
+    "wb1_rest_bytes": 40,
+    "wb1_rest_cap": 44,
+    "wb1_scale_bytes": 36,
+    "wb1_scale_cap": 40,
+    "wb1_sync1_bytes": 32,
+    "wb1_sync1_cap": 32,
+    "wb1_sync2_bytes": 32,
+    "wb1_sync2_cap": 32,
+    "wb1_hook1_bytes": 28,
+    "wb1_hook1_cap": 28,
+    "wb1_hook2_bytes": 24,
+    "wb1_hook2_cap": 24,
+    "wb1_hook3_bytes": 20,
+    "wb1_hook3_cap": 20,
+    "wb1_hook4_bytes": 16,
+    "wb1_hook4_cap": 16,
+    "wb1_hook4b_bytes": 16,
+    "wb1_hook4b_cap": 16,
+    "wb1_ub3_bytes": 20,
+    "wb1_ub3_cap": 20,
+    "wb1_gate1_bytes": 16,
+    "wb1_gate1_cap": 16,
+    "awb_c1_bytes": 16,
+    "awb_c1_cap": 16,
+    "awb_c2_bytes": 16,
+    "awb_c2_cap": 16,
+    "awb_c3_bytes": 12,
+    "awb_c3_cap": 12,
+    "awb_c4_bytes": 12,
+    "awb_c4_cap": 12,
+    "awb_c5_bytes": 12,
+    "awb_c5_cap": 12,
+    "awb_c6_bytes": 12,
+    "awb_c6_cap": 12,
+    "awb_c7_bytes": 12,
+    "awb_c7_cap": 12,
+    "awb_c8_bytes": 8,
+    "awb_c8_cap": 8,
+    "awb_c9_bytes": 8,
+    "awb_c9_cap": 8,
+    "awb_c10_bytes": 8,
+    "awb_c10_cap": 8,
+    "r68_ee_bytes": 88,
+    "r68_ee_cap": 96,
+    "r68_mcb1_bytes": 72,
+    "r68_mcb1_cap": 84,
+    "r68_mcb2_bytes": 40,
+    "r68_mcb2_cap": 56,
+    "probes_removed": [
+      "PPN1",
+      "CAFH",
+      "CAF3",
+      "AFN_PREPARE"
+    ],
+    "black_level_mode": "r53_wide_ooc_floor_plus_exact_top_ob_1adu_ipc_wb1_plus_pp_aeawb_ob_comp",
+    "cnr_mode": "r68_slog_nom_plus_1stop_hlg_100pct_stock",
+    "low_iso_nr_mode": "r68_slog_phys_iso_hlg_100pct_stock_all_6_nr_modules",
+    "lsc_mode": "r78_slog_and_hlg_lsc_bypass_original_still_stock",
+    "log_sharpness_mode": "r68_sony_detail_m7_to_p7_0p00x_to_1p80x_mcb_116b_bits7_4",
+    "movie_active_sm_guard": "0x8000dfe8 -> 0x8000b0e0",
+    "wb1_offset_hook": "0x80174458 -> 0x8000cee4",
+    "awb_patch_hook": "0x8037bbc8 -> 0x8000dfa4",
+    "awb_singlewin_hook": "0x8037bc30 -> 0x8000b02c",
+    "awb_histwin_hook": "0x8037bc7c -> 0x8000b034",
+    "movie_p_ae_mode": "r66_log_iso_first_floor_av_hyst_0x40_stock_f8_af_bypass_slew_0x40_cold_entry_snap",
+    "ae_hyst_hook": "0x802e4dd0 -> 0x8000e77c",
+    "af_bypass_hook": "0x802dfcb8 -> 0x8000e7b8",
+    "af2_bypass_hook": "0x802df878 -> 0x8000e710",
+    "ae_slew_hook": "0x802e50c8 -> 0x8000e4c8",
+    "ae_av_hooks": [
+      "0x802e504c -> 0x8000e748",
+      "0x802e5068 -> 0x8000e748"
+    ],
+    "damp_fix_hook": "0x802c1f68 -> 0x8000e56c",
+    "safety_gates": [
+      "cave_whitelist_and_rominfo_sysconf_devconf",
+      "static_neighborhood_ref_scan",
+      "sbrk_and_printf_bss_literal_guard",
+      "base_rtos_control_flow_terminator_and_ref_audit"
+    ]
+  },
+  "di_camera_app": {
+    "source_sha256": "71da193b98efc5219b5c5a5dc09f31ddac12beb46841c70756e821e92b86e29c",
+    "r68_base_sha256": "61763c7de0ca57e3fe63c37f08e11f4fcf29fc94665abf875a17c137464a4854",
+    "patched_sha256": "af65971729ced779b91aefd5b5b1bed36f838c88812891bf7845b72465ef0f2a",
+    "bytes": 5428308,
+    "gnu_build_id": "da3fcd893b9cfcae952b0b8e8ace94d9039faad1",
+    "rx_cave_range": [
+      "0x4d2000",
+      "0x4da000"
+    ],
+    "rx_cave_used_bytes": 5340,
+    "r71_syms": {
+      "r71_copy_words": 5054464,
+      "r71_insert_row": 5054492,
+      "r71_post_ctor": 5054568,
+      "r71_get_default_enable": 5054896,
+      "r71_get_enable": 5054960,
+      "r71_setup_ok_hook": 5055256,
+      "r75_d1_expand_hook": 5055288,
+      "r75_d2_click_hook": 5055316,
+      "r71_gui_set_sys_hook": 5055360,
+      "r73_is_common_confirm": 5055572,
+      "r73_confirm_5ee_hook": 5055592,
+      "r73_common_confirm_resp": 5055624,
+      "r71_pm_worker": 5056004,
+      "r71_pm_finish_idle": 5056068,
+      "r71_get_confirm_str": 5056276,
+      "r71_confirm_title": 5056304,
+      "r71_confirm_buttons": 5056340,
+      "r71_confirm_style": 5056356,
+      "r71_confirm_style_hdmi": 5056372,
+      "r71_confirm_content": 5056388,
+      "r71_get_msg_str": 5056440,
+      "r71_msg_text": 5056516,
+      "r71_msg_busy_check": 5056600,
+      "r76_is_video_ctx": 5056616,
+      "r76_shared_video_tone": 5056728,
+      "r76_get_22a_idx": 5056756,
+      "r76_iso_enable": 5056780,
+      "r76_iso_dial": 5057012,
+      "r76_reconcile_iso": 5057208,
+      "r76_sync_22a_hook": 5057624,
+      "r76_standby_enter_hook": 5057636,
+      "r76_standby_restart_hook": 5057652,
+      "r76_22a_d1_max_lut": 5057908,
+      "r71_nolens_children_tpl": 5057924,
+      "r71_lcd_nolens_row_tpl": 5057996,
+      "r71_hdmi_nolens_row_tpl": 5058032,
+      "r75_lcd_pm_parent_tpl": 5058068,
+      "r75_hdmi_pm_parent_tpl": 5058104,
+      "r75_lcd_pm_sub_tpl": 5058140,
+      "r75_hdmi_pm_sub_tpl": 5058212,
+      "r71_lcd_custom_reloc_table": 5058284,
+      "r71_lcd_custom_slots": 5058380,
+      "r71_lcd_setup_slots": 5058560,
+      "r71_hdmi_custom_reloc_table": 5058664,
+      "r71_hdmi_custom_slots": 5058760,
+      "r71_hdmi_setup_slots": 5058940
+    },
+    "r68_sections": {
+      "app_rows": {
+        "va": "0x4d1500",
+        "bytes": 86,
+        "cap": 88
+      },
+      "app_slider": {
+        "va": "0x4d1558",
+        "bytes": 124,
+        "cap": 128
+      },
+      "app_ctor": {
+        "va": "0x4d1600",
+        "bytes": 168,
+        "cap": 168
+      },
+      "app_gamut": {
+        "va": "0x4d16a8",
+        "bytes": 88,
+        "cap": 88
+      },
+      "app_mcb": {
+        "va": "0x4d1a04",
+        "bytes": 236,
+        "cap": 252
+      },
+      "app_load": {
+        "va": "0x4d1b18",
+        "bytes": 228,
+        "cap": 232
+      },
+      "app_save": {
+        "va": "0x4d1c20",
+        "bytes": 224,
+        "cap": 224
+      },
+      "app_d1_expand": {
+        "va": "0x4d1d08",
+        "bytes": 20,
+        "cap": 24
+      },
+      "app_pw": {
+        "va": "0x4d1d9c",
+        "bytes": 28,
+        "cap": 36
+      },
+      "app_title22b": {
+        "va": "0x4d1e24",
+        "bytes": 16,
+        "cap": 16
+      },
+      "app_sub": {
+        "va": "0x4d1e84",
+        "bytes": 120,
+        "cap": 124
+      },
+      "app_tail": {
+        "va": "0x4d1fe8",
+        "bytes": 24,
+        "cap": 24
+      },
+      "app_ticks_inplace": {
+        "va": "0x3abb5c",
+        "bytes": 76,
+        "cap": 76
+      },
+      "app_bubble_inplace": {
+        "va": "0x3adf34",
+        "bytes": 56,
+        "cap": 72
+      }
+    }
+  },
+  "libuser_spec": {
+    "source_sha256": "fc81ce81d8f3dc3a729ec55a8a863d06406ff623ae2729dc417e01b204cce19f",
+    "patched_sha256": "b59583eb7c45f9883f53ff98244206a4bbe06a8ee719371a0fd436ea50aea492",
+    "bytes": 230052,
+    "gnu_build_id": "e5985e57b80d76fde6c320a6bb7817b4d77ef04f",
+    "cave_range": [
+      "0x401d0",
+      "0x402a4"
+    ]
+  },
+  "libmmfmodules": {
+    "source_sha256": "80a88e62ffe384586d6b0f9401705524e9838fdb380102f9d2a1d19d24303cfa",
+    "patched_sha256": "1796dde17401d73b41386d28d4c15effcfdd4f8d4129c3ab71a3e3fd42f80a9f",
+    "bytes": 315676,
+    "gnu_build_id": "758d9c44b71f8d811d5190c62abf7153815f1001",
+    "offset": "0x2d9a0",
+    "log_hevc_mode": "log_hlg_cbm4_crm4_initqp_m6_dblk6_6",
+    "color_range_targets": [
+      3,
+      4
+    ],
+    "cb_cr_qp_offset": [
+      -4,
+      -4
+    ],
+    "slice_qp_delta": -6,
+    "dblk_beta_tc_div2": [
+      6,
+      6
+    ]
+  },
+  "libmmutil_movie": {
+    "source_sha256": "db48005097dd4dbb182991951f4f8237d1eafda4aa50565de0deceadaf09e68b",
+    "patched_sha256": "81a63e08618769d27fb31ac05a3e526bfbf80d2bef8e162fe7159626bbf31e52",
+    "bytes": 7820,
+    "gnu_build_id": "450981a69a4d828c3d519635482e2d85fc9863f4",
+    "sites": [
+      "0x9d8",
+      "0xa44"
+    ],
+    "all_120m_to_bps": 100000000
+  },
+  "enc_m4": {
+    "source_sha256": "b8b9e575bcf5afa604d305175f0744d0aff25de54f83fc8e449ae6f1a9be3ea1",
+    "patched_sha256": "ed60bd4ed626b18946f4368cc74875271c2c44b7e655e714994eb6b9b72d5acc",
+    "bytes": 52612,
+    "offset": "0x5764",
+    "rc_min_qp": 4
+  },
+  "rootfs_stage": {
+    "entry7": "07_p07.unified-r78.bin",
+    "entry7_bytes": 314870810,
+    "entry7_sha256": "f95f84d39beb7cdc16a7a79097be4461c910edbffa4bca3f67c82e2bae9329d3",
+    "changed_lzop_blocks": 148,
+    "removed_probe_paths": [
+      "/usr/lib/systemd/system/nx1-af-watch.service",
+      "/usr/lib/systemd/system/default.target.wants/nx1-af-watch.service",
+      "/usr/lib/systemd/system/multi-user.target.wants/nx1-af-watch.service"
+    ],
+    "locale_r71": {
+      "status": "PASS",
+      "sha256": "cee3996c08db0acf4d0db04fdef38f3fe608b965f6d05cabc3b0173cd32dd8d3",
+      "bytes": 23060480,
+      "inode_count": 787,
+      "preserved_other_files": true,
+      "metadata_preserved": true,
+      "xattrs_preserved": true,
+      "catalogs": {
+        "en": {
+          "r45_entries": 3237,
+          "new_entries": 3255,
+          "all_old_pairs_identical": true,
+          "sha256": "a190e3e7d3c13ea9bd417b087934c61d69012e93fd0c5cbeb5034ea854a45d7e"
+        },
+        "zh_CN": {
+          "r45_entries": 3237,
+          "new_entries": 3255,
+          "all_old_pairs_identical": true,
+          "sha256": "11eb3a2fd2788b64501b2f8a8759afd9972798f396f911c736fef720a6fc6dad"
+        }
+      }
+    },
+    "targets": {
+      "/usr/apps/com.samsung.di-camera-app/bin/di-camera-app": {
+        "requested_path": "/usr/apps/com.samsung.di-camera-app/bin/di-camera-app",
+        "inode": 19833,
+        "old_sha256": "71da193b98efc5219b5c5a5dc09f31ddac12beb46841c70756e821e92b86e29c",
+        "new_sha256": "af65971729ced779b91aefd5b5b1bed36f838c88812891bf7845b72465ef0f2a",
+        "new_bytes": 5428308,
+        "smack64": "_",
+        "mode": "0o100755"
+      },
+      "/usr/lib/libuser-spec.so": {
+        "requested_path": "/usr/lib/libuser-spec.so",
+        "inode": 12791,
+        "old_sha256": "fc81ce81d8f3dc3a729ec55a8a863d06406ff623ae2729dc417e01b204cce19f",
+        "new_sha256": "b59583eb7c45f9883f53ff98244206a4bbe06a8ee719371a0fd436ea50aea492",
+        "new_bytes": 230052,
+        "smack64": "_",
+        "mode": "0o100755"
+      },
+      "/usr/share/usr_share_locale.squash": {
+        "requested_path": "/usr/share/usr_share_locale.squash",
+        "inode": 324,
+        "old_sha256": "4aae25842aaea1cab0f99e2071b3f8968c2abc166320da42dc51d8b5da0ae451",
+        "new_sha256": "cee3996c08db0acf4d0db04fdef38f3fe608b965f6d05cabc3b0173cd32dd8d3",
+        "new_bytes": 23060480,
+        "smack64": null,
+        "mode": "0o100644"
+      },
+      "/usr/lib/libmmfmodules.so": {
+        "requested_path": "/usr/lib/libmmfmodules.so",
+        "inode": 16735,
+        "old_sha256": "80a88e62ffe384586d6b0f9401705524e9838fdb380102f9d2a1d19d24303cfa",
+        "new_sha256": "1796dde17401d73b41386d28d4c15effcfdd4f8d4129c3ab71a3e3fd42f80a9f",
+        "new_bytes": 315676,
+        "smack64": "_",
+        "mode": "0o100755"
+      },
+      "/usr/lib/libmmutil_movie.so.0.0.0": {
+        "requested_path": "/usr/lib/libmmutil_movie.so.0",
+        "inode": 14721,
+        "old_sha256": "db48005097dd4dbb182991951f4f8237d1eafda4aa50565de0deceadaf09e68b",
+        "new_sha256": "81a63e08618769d27fb31ac05a3e526bfbf80d2bef8e162fe7159626bbf31e52",
+        "new_bytes": 7820,
+        "smack64": "_",
+        "mode": "0o100755"
+      },
+      "/usr/share/hevc/enc_m4.bin": {
+        "requested_path": "/usr/share/hevc/enc_m4.bin",
+        "inode": 16737,
+        "old_sha256": "b8b9e575bcf5afa604d305175f0744d0aff25de54f83fc8e449ae6f1a9be3ea1",
+        "new_sha256": "ed60bd4ed626b18946f4368cc74875271c2c44b7e655e714994eb6b9b72d5acc",
+        "new_bytes": 52612,
+        "smack64": "_",
+        "mode": "0o100644"
+      },
+      "/usr/bin/nx1-pixel-map.sh": {
+        "inode": 40,
+        "new_sha256": "e128e7824289b99dbe475ce6bafd2f9b3a456c2f43afde179c1a2d6bc06fd7ae",
+        "new_bytes": 13524,
+        "mode": "0o100755",
+        "smack64": "_"
+      }
+    }
+  },
+  "qemu": {
+    "native_fw_validate_passed": true,
+    "native_crc_all_entries": true,
+    "ui_body_rule_passed": true,
+    "actual_ui_function_executed": true,
+    "wrong_project_rejected": true,
+    "downgrade_rejected": true,
+    "camera_path_framework": "synthetic redirect to selected local audit image",
+    "real_dynamic_loader_executed": false,
+    "system_commands_blocked": true,
+    "flash_entry_invoked": false
+  },
+  "camera_qualified": false
+}

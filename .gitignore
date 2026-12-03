@@ -1,0 +1,36 @@
+# Compiled / packaged firmware binaries & proprietary stock images (never commit to git)
+*.bin
+*.img
+*.squash
+*.squashfs
+*.so
+*.so.*
+*.ko
+*.elf
+*.o
+*.a
+*.out
+*.raw
+*.dump
+*.rollback
+
+# Release staging & build outputs (do NOT ignore versioned 1.42/build/ source dir)
+_release_staging/
+/build/
+1.42/build/build/
+dist/
+out/
+*.log
+
+# Python / pytest caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
