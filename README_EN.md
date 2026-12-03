@@ -38,7 +38,7 @@
 4. **Release Without Lens Toggle**
    - Adds **Custom → Release w/o Lens** (above E-Shutter) so vintage, manual cinema, or telescope lenses work seamlessly for photos and video.
 5. **Unlimited Video Recording**
-   - Removes the `29:59` per-clip recording limit, displays true remaining recording time based on card space, and preserves thermal and file-size protections (exFAT cards recommended for long clips).
+   - Removes the `29:59` per-clip recording limit and displays true remaining recording time based on card space (exFAT cards recommended for long clips).
 6. **Bitrate Boost & Enhanced Log/HLG HEVC Quality**
    - Boosts bitrates by **+50%** across all formats, with **100 Mbps** on 4K Pro and FHD 50/60/120p Pro (UHS-I U3 / V30 SD card recommended), plus enhanced HEVC encoding precision and color metadata for Log and HLG.
 
@@ -49,7 +49,9 @@
 1. Download **`NX1.bin`** from the [Releases page](https://github.com/XiaKK0430/nx1-openfw/releases/tag/v1.42-r78).
 2. Make sure your battery is **≥ 50%** charged and copy **`NX1.bin`** to the root directory of an SD card (≥ 1 GB free).
 3. Insert the SD card into your NX1 and go to **MENU → Setup → Device Information → Software Update → Body Firmware Update → Yes**.
-4. Wait **2–3 minutes** while the camera updates (the screen will go black for a while and the camera will reboot automatically — do not power off or remove the battery/card). Once back on liveview, delete `NX1.bin` from the SD card.
+4. Wait **2–3 minutes** while the camera updates (the screen will go black for a while and the camera will reboot automatically — do not power off or remove the battery/card). When the screen displays **`Body firmware update completed`**, the update is complete and ready to use; you can then delete `NX1.bin` from the SD card.
+
+> **Rolling back to stock firmware**: If you ever want to return to stock, simply place the official Samsung `NX1.bin` firmware on your SD card root and flash it back using the exact same camera menu update steps.
 
 ---
 
