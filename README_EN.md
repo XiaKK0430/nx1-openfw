@@ -26,36 +26,41 @@
 
 ## What's New in v1.43
 
-### 1. Sensor Noise Calibration (Upgraded Pixel Mapping + 2D Dark-Bias Subtraction)
-- Unifies and upgrades v1.42 Pixel Mapping under **Setup → Sensor Noise Calibration** (below Sensor Cleaning; LCD, EVF & HDMI):
-  - **Capture Calibration Frames**: Guided two-stage run (~4–7 min with body cap on, preserving all personal settings) — Stage 1 runs factory-baseline `VFPN + DPC` pixel mapping (with permanent factory backup), followed by Stage 2 capturing 32 full-frame 14-bit dark frames with 5-layer light-leak rejection to build a 2D Master Bias map.
-  - **Apply Noise Calibration (`Yes` / `No`)**: `Yes` applies both your pixel map and hardware in-place 2D bias subtraction for normal single shots at **ISO ≥ 1600** (~39–45 ms, both `.SRW` and `.JPG`, zero conflict with stock Long Exposure NR); `No` releases the 47.9 MiB RAM buffer and restores the factory pixel map while keeping your calibrated files stored for instant re-enabling.
-- **Measured Real-Camera Results** (14-bit RAW dark frames): ISO 51200 2D glow peak-to-peak reduced **~9–10.5×** (`569–579 → 54–67 ADU`) and column banding **~10×**; ISO 6400 / 1600 banding reduced **>90%** with net dark SNR gain **`+0.45 to +0.67 dB`**; 8 s long-exposure hot pixels reduced **59%–63%**.
+### 1. Sensor Noise Calibration (Upgraded Pixel Mapping + 2D Dark-Bias Removal)
+- Replaces v1.42 Pixel Mapping under **Setup → Sensor Noise Calibration** (LCD, EVF & HDMI):
+  - **Capture Calibration Frames**: Guided one-tap run (~4–7 min with body cap on, preserving all settings) that performs pixel mapping (hot pixels & vertical banding) followed by dark-frame bias calibration with built-in light-leak rejection.
+  - **Apply Noise Calibration (`Yes` / `No`)**: `Yes` enables both your pixel map and high-ISO 2D bias removal (normal single shots at **ISO ≥ 1600**, for both RAW and JPG, zero impact on continuous burst speed); `No` restores the factory pixel map while keeping your calibrated data saved for instant re-enabling.
 
-### 2. UHS-II Speed Unlock & Full-Stack Continuous Burst Optimization
-With **zero Linux kernel partition changes** and **100% stock image quality, full resolution, AF, NR, and 14-bit single-shot behavior preserved**: unlocks `HD312` for all capable UHS-II cards (removing Samsung's 2014 5-card whitelist), accelerates exFAT multi-cluster Direct BIO + `QD=2` dual-writer + 500 ms `sync()` coalescing + lazy CMA burst buffer + `noop` scheduler, redesigns the A7 RTOS capture pool (bidirectional anti-fragmentation, 42 MiB 12-bit blocks, 1-pass 28MP RAW-only preview, `RAW+JPG` preview dedup), adds automatic burst-only `M=140` mild clock boost (`ISP 336 MHz` / `RCLK 62.2 MHz`, auto-returning to stock `M=117` after burst), and speeds up the JPG backend from `11.10 fps` to **`13.55–13.64 fps`**.
+| Before Calibration (OFF) | After Calibration (ON) |
+| :---: | :---: |
+| ![Before Noise Calibration](docs/images/noise-cal-before.jpg) | ![After Noise Calibration](docs/images/noise-cal-after.jpg) |
 
-#### SD Card Write Speed Comparison (Same NX1 & Coxckoc `LX64G` 64GB UHS-II V90 · Decimal MB/s)
+*Pushed dark-frame comparison: severe left-edge red/magenta amp glow and vertical banding are virtually eliminated (~9–10× reduction at ISO 51200, >90% banding reduction at ISO 1600–6400).*
 
-| Metric | ① General UHS-II V90<br>(Non-Whitelist, Stock · `FD156`) | ② Whitelisted UHS-II V90<br>(Whitelist Unlock Only · `HD312`, No Other Opt.) | ③ **v1.43 (`r128`) Fully Optimized** |
+### 2. UHS-II Speed Unlock & Continuous Burst Optimization
+- **All-Card UHS-II `HD312` Unlock**: Removes Samsung's legacy 5-vendor whitelist so modern UHS-II V90 cards run at full `HD312` speed.
+- **Full-Stack Write & Burst Speedup**: Optimizes SD writing, burst buffer allocation, and JPG backend throughput with automatic mild burst-only clock boost (single-shot and video stay stock), keeping **100% stock image quality, full resolution, and AF**.
+
+#### SD Card Write Speed Comparison (Same NX1 & 64GB UHS-II V90 · Decimal MB/s)
+
+| Metric | General UHS-II V90<br>(Non-Whitelist, Stock) | Whitelisted UHS-II V90<br>(Whitelist Unlock Only, No Other Opt.) | **v1.43 Fully Optimized** |
 |---|---:|---:|---:|
-| **exFAT Buffered Write (Bench)** | `62.27 MB/s` | `~67–68 MB/s` | — (camera bypasses page cache) |
-| **Single-Queue `O_DIRECT` (Bench)** | `~98 MB/s` (new) / `101.68 MB/s` (overwrite) | `~136–138 MB/s` (new) / `143.93 MB/s` (overwrite) | **`205.01 – 206.28 MB/s`** (512 MiB AIO `QD=2`, stock clock) |
-| **Live Burst — End-to-End Write** | Capped by `FD156` (`~98 MB/s` direct ceiling) | **`175.50 MB/s`** (32 RAW+JPG pairs) | Stock `M=117`: **`202.48 MB/s`** (0 stalls)<br>Auto `M=140`: **`212.4 – 216.1 MB/s`** incl. GC |
-| **Live Burst — Active Disk Write** | `~60 – 98 MB/s` | **`185.33 MB/s`** | Stock `M=117`: **`203.66 MB/s`**<br>Auto `M=140`: **`210 – 233 MB/s`** (`231–237 MB/s` excl. GC) |
-| **Live Burst — Peak Write** | `≤ 132.73 MB/s` (`FD156` wire limit) | `217.9 MB/s` (single chunk) | **`251.6 – 255.6 MB/s`** (1s peak) / **`244.7 – 246.9 MB/s`** (2s peak) |
+| **Direct Write Benchmark (`O_DIRECT`)** | `98 – 101.7 MB/s` | `136 – 143.9 MB/s` | **`205.0 – 206.3 MB/s`** |
+| **Live Burst — End-to-End Write** | Capped by `FD156` (`~98 MB/s` direct limit) | `175.5 MB/s` | **`212.4 – 216.1 MB/s`** |
+| **Live Burst — Sustained Active Write** | `~60 – 98 MB/s` | `185.3 MB/s` | **`210 – 237 MB/s`** |
+| **Live Burst — Peak Write** | `≤ 132.7 MB/s` (wire limit) | `217.9 MB/s` (single chunk) | **`251.6 – 255.6 MB/s`** (1s peak) |
 
-#### 15 fps Full-Speed Burst Capacity Comparison (28MP Max Quality)
+#### 15 fps Full-Speed Burst Capacity (28MP Max Quality)
 
-| Format (28MP 3:2) | ① General UHS-II V90<br>(Non-Whitelist, Stock · `FD156`) | ② Whitelisted UHS-II V90<br>(Whitelist Unlock / Stock Buffer & Clock Only) | ③ **v1.43 (`r128`) Fully Optimized** |
+| Format | General UHS-II V90<br>(Non-Whitelist, Stock) | Whitelisted UHS-II V90<br>(Whitelist Unlock Only, No Burst Opt.) | **v1.43 Fully Optimized** |
 |---|---:|---:|---:|
-| **JPG Only (Super Fine)** | ~**`70` shots** *(Samsung manual spec)* | **`97 – 103` shots** (high ISO ~10 MB)<br>**`123` shots** (low ISO ~7.5 MB) | **~`220 – 240` shots** (~**`230` shots** / ~14.7 s full-speed, camera-confirmed; backend `13.55–13.64 fps`) |
-| **RAW Only (12-bit SRW, full 28MP preview)** | ~**`20` shots** *(Samsung manual spec)* | **`29 – 30` shots** (high ISO 4-pass retry)<br>**`46 – 47` shots** (low ISO) | **`50 – 55` shots** (15+ fps ISO 800 measured; up to `64` at `1/100s` low ISO) |
-| **RAW + JPG (12-bit SRW + Super Fine JPG)** | `< 20` pairs *(FD156 write-bound)* | **`27 – 32` pairs** (`r97` measured `32`) | **`41 – 43` pairs** (15+ fps ISO 800 measured; up to `47` at `1/100s`) |
+| **JPG Only (Super Fine)** | Not measured<br>*(Manual spec: ~`70` shots)* | `97 – 123` shots | **~`220 – 240` shots** (~`230` shots / `~14.7 s`) |
+| **RAW Only (Full 28MP Preview)** | Not measured<br>*(Manual spec: ~`20` shots)* | `29 – 47` shots | **`50 – 55` shots** (up to `64` at slower shutter) |
+| **RAW + JPG** | Not measured | `27 – 32` pairs | **`41 – 43` pairs** (up to `47` at slower shutter) |
 
-### 3. Native Simplified Chinese (`zh_CN`) Unlock on All Regions
-- Patches a single instruction in `CAPPGUIMenuView::isVisibleLanguage` (`0x386d60`) to remove the factory country-code restriction hiding Simplified Chinese on non-CN overseas NX1 bodies.
-- Also fixes the stock post-upgrade top-LCD persistent `1-2-3` status quirk and hardens 3 storage edge cases (`r128`).
+### 3. Native Simplified Chinese (`zh_CN`) Unlock on Overseas Bodies
+- Removes the region restriction that hides Simplified Chinese on non-CN (KR/US/EU, etc.) NX1 bodies — selectable directly in **Setup → Language** with full translations for all custom menus.
+- Also fixes the stock post-upgrade top-LCD persistent `1-2-3` status quirk.
 
 ---
 
