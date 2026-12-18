@@ -57,6 +57,8 @@
 | **RAW Only (Full 28MP Preview)** | ~`27` shots | `29 – 47` shots | **`50 – 55` shots** |
 | **RAW + JPG** | ~`24` pairs | `27 – 32` pairs | **`41 – 43` pairs** |
 
+> *Note: The burst figures above were measured on the author's own SD card under specific shooting settings (e.g., ISO 800, fast shutter speed). Using a faster UHS-II V90 card, longer shutter speeds, lower ISO, or simpler scenes can yield even better results.*
+
 ### 3. Native Simplified Chinese (`zh_CN`) Unlock on Overseas Bodies
 - Removes the region restriction that hides Simplified Chinese on non-CN (KR/US/EU, etc.) NX1 bodies — selectable directly in **Setup → Language** with full translations for all custom menus.
 - Also fixes the stock post-upgrade top-LCD persistent `1-2-3` status quirk.
