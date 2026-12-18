@@ -14,10 +14,11 @@
 *.dump
 *.rollback
 
-# Release staging & build outputs (do NOT ignore versioned 1.42/build/ source dir)
+# Release staging & build outputs (do NOT ignore versioned 1.42/build/ or 1.43/build/ source dirs)
 _release_staging/
 /build/
 1.42/build/build/
+1.43/build/build/
 dist/
 out/
 *.log

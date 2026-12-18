@@ -1,0 +1,146 @@
+{
+  "release": "v1.43-r128",
+  "fw_version": "1.43",
+  "package": "NX1.bin",
+  "candidate_name": "nx1-unified-143-r128-96cc96f1.bin",
+  "bytes": 412321160,
+  "sha256": "96cc96f16cbf64f7b7fce2e46e897ca464e4c2a6c2c3cfe0296e1e033aa623e5",
+  "base_r121_sha256": "175c2d3259f9c1d165332355df12c3aa4a96dc477175176c30f2745aaaf94ba3",
+  "rtos_sha256": "e3386ac36edac0fa67fa904cf6f295527e240f66a4b9f19cd78fcdcd47cb92d7",
+  "rootfs_entry_sha256": "5b47cef85aad115f9fdb20684a173af3ebcd205e18c60a5f8e4dff5e5537262b",
+  "rootfs_entry_crc32": "0x342dc076",
+  "slp_entries": [
+    {
+      "id": 1,
+      "size": 6440776,
+      "sha256": "d326c5f3771fcac85eda44908e2c88ffc8b4d73a2398d2aa3090fe19a353d04a"
+    },
+    {
+      "id": 2,
+      "size": 55529,
+      "sha256": "54f8ebd50a49b2f651aa137209bb3ceeefa27474a3a385ea6c58221d253cad07"
+    },
+    {
+      "id": 3,
+      "size": 3248872,
+      "sha256": "2341e25730331dec80530f30fdd3b813043ed87a5b977ce89624d5e7e3ebbac5"
+    },
+    {
+      "id": 4,
+      "size": 6522136,
+      "sha256": "9c8ad875aaa15f7bc09bc9a6c51c3bee35f1167195e20f400b9f77b1446cb488"
+    },
+    {
+      "id": 5,
+      "size": 130832,
+      "sha256": "80b6c515ce0ad6204987ac390721fdafaac8dd9a5e5e45f0d5d720a7b61d7b43"
+    },
+    {
+      "id": 6,
+      "size": 11751744,
+      "sha256": "e3386ac36edac0fa67fa904cf6f295527e240f66a4b9f19cd78fcdcd47cb92d7"
+    },
+    {
+      "id": 7,
+      "size": 316583598,
+      "sha256": "5b47cef85aad115f9fdb20684a173af3ebcd205e18c60a5f8e4dff5e5537262b"
+    },
+    {
+      "id": 8,
+      "size": 5849381,
+      "sha256": "0dc629367dfecef8f8d15c7bd85f1aab40fd7d7f48a7ebe50d078d8ab88dd522"
+    },
+    {
+      "id": 9,
+      "size": 36864,
+      "sha256": "4abd4b5436f05cbb787f624124fb1c6cd47a4119371ca39bf9784c1078b9d871"
+    },
+    {
+      "id": 10,
+      "size": 61701124,
+      "sha256": "e60be9ff7df038513f5cfa89fb2ebd55b980ae436a7762e2fb1acb3ee3f6118d"
+    }
+  ],
+  "rootfs_verification": {
+    "decoded_bytes": 560189440,
+    "lzop_blocks": 2137,
+    "paths": 20416,
+    "locales": 582,
+    "e2fsck_exit_code": 0,
+    "changed_from_r121": {
+      "/usr/lib/libnx1_burst_qd2.so": {
+        "mode": 33261,
+        "uid": 0,
+        "gid": 0,
+        "smack64": "_",
+        "fast_link": null,
+        "size": 38176,
+        "sha256": "00f35c6794e4dd240366e72ef8114e1c5968ace215ddf46926b8093256fd104f",
+        "storage_symbols": []
+      },
+      "/lib/modules/3.5.0/nx1_exfat_fast.ko": {
+        "mode": 33188,
+        "uid": 0,
+        "gid": 0,
+        "smack64": "_",
+        "fast_link": null,
+        "size": 19348,
+        "sha256": "a69aa68ad901c217dc107dd32bd982903d011631fd5626730779041af5b2ee82",
+        "storage_symbols": []
+      }
+    },
+    "driver_burst_ext_sha256": "6886f69726367fcc35c4f3f5d5abab8e81e9bfdbbd7d41a0d206af2ae89783f8"
+  },
+  "di_camera_app": {
+    "bytes": 5428308,
+    "sha256": "ada9b6c3695e34c66f71fcdd737d3dd6d0cf6f9f104fffad2c8b7d365d87a814",
+    "gnu_build_id": "e2529296a1bfc17b1ffc245cec782b6a946c343d",
+    "rx_cave_used_bytes": 6188,
+    "rx_cave_limit_bytes": 32768,
+    "inline_patches": {
+      "zh_cn_region_unlock": {
+        "va": "0x386d60",
+        "file_off": "0x37ed60",
+        "old_word": "0x0a00000e",
+        "new_word": "0xea00000e",
+        "note": "isVisibleLanguage(6) BEQ->B 0x386da0"
+      }
+    }
+  },
+  "modules_and_daemons": {
+    "nx1_bias_daemon_sha256": "d437997561310a73447b49bf5ce44d4532af6930fb544e976f6485e3ad246912",
+    "nx1_uhs2_unlock_ko_sha256": "6d0a8a18752077321ec6de24c28263e214b570f0dff0ec871cd926d3f1fbaa11",
+    "nx1_burst_ext_ko_sha256": "6886f69726367fcc35c4f3f5d5abab8e81e9bfdbbd7d41a0d206af2ae89783f8",
+    "nx1_exfat_fast_ko_sha256": "a69aa68ad901c217dc107dd32bd982903d011631fd5626730779041af5b2ee82",
+    "libnx1_burst_qd2_so_sha256": "00f35c6794e4dd240366e72ef8114e1c5968ace215ddf46926b8093256fd104f"
+  },
+  "tests": {
+    "directed_suites": [
+      "test_burst_qd2_preload_real_glibc213_qemu_arm32",
+      "test_burst_ext_module_qemu_arm32",
+      "test_rtos_plan_a_patches_qemu_arm32",
+      "test_uhs2_hd312_unlock_module_qemu_arm32",
+      "test_exfat_fast_module_qemu_arm32"
+    ],
+    "inherited_rtos_checks": 85,
+    "capture_memory_decision_checks": 80
+  },
+  "updater_qemu_validation": {
+    "fw_version": "1.43",
+    "native_fw_validate_passed": true,
+    "native_crc_all_entries": true,
+    "ui_common_menu_branch_passed": true,
+    "ui_body_rule_passed": true,
+    "upgrade_from_141_passed": true,
+    "upgrade_from_142_passed": true,
+    "same_version_143_passed": true,
+    "higher_version_144_rejected": true,
+    "actual_ui_function_executed": true,
+    "wrong_project_rejected": true,
+    "downgrade_rejected": true,
+    "camera_path_framework": "synthetic redirect to selected local audit image",
+    "real_dynamic_loader_executed": false,
+    "system_commands_blocked": true,
+    "flash_entry_invoked": false
+  }
+}

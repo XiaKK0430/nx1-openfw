@@ -1,6 +1,6 @@
 # NX1-OpenFW 系统架构与安全设计说明
 
-本文档说明 Samsung NX1（DRIMe V 平台）的多核软件架构、SLP 固件打包格式，以及 **NX1-OpenFW (`v1.42 · R78`)** 所遵循的工程约束与离线安全门控体系。
+本文档说明 Samsung NX1（DRIMe V 平台）的多核软件架构、SLP 固件打包格式，以及 **NX1-OpenFW (`v1.42 · R78` → `v1.43 · r128`)** 所遵循的工程约束与离线安全门控体系。
 
 ---
 
@@ -10,11 +10,11 @@ Samsung NX1 由三套协同工作的处理器子系统组成，各自承担清�
 
 | 处理器子系统 | 运行环境 | 固件载体 | NX1-OpenFW 改造范围 |
 | :--- | :--- | :--- | :--- |
-| **ARM Cortex-A9** | Tizen Linux 3.5.0 | `SLP Entry 7` (`rootfs.img`, LZOP 压缩 ext4) | `di-camera-app`、`libuser-spec.so`、`libmmfcore.so`、`libmmfmodules.so`、`libmmutil_movie.so.0`、`usr_share_locale.squash`、`/usr/bin/nx1-pixel-map.sh` |
-| **ARM Cortex-A7** | T-Kernel RTOS | `SLP Entry 6` (`rom.bin`, 11.75 MiB 裸机影像) | 硬件 Tone Curve / CC 矩阵 / Sony-EI & HLG 曝光控制 / OOC+WB1+AWB / 降噪标定 / LSC 旁路 / Log 锐度 LUT / 切模式防闪白 / CAF & PAF 补偿 |
+| **ARM Cortex-A9** | Tizen Linux 3.5.0 | `SLP Entry 7` (`rootfs.img`, LZOP 压缩 ext4) | **v1.42**：`di-camera-app`、`libuser-spec.so`、`libmmfcore.so`、`libmmfmodules.so`、`libmmutil_movie.so.0`、`usr_share_locale.squash`、`/usr/bin/nx1-pixel-map.sh`<br>**v1.43 新增**：`/usr/bin/nx1-bias-daemon`、3 个零内核分区修改内核模块（`nx1_uhs2_unlock.ko` / `nx1_exfat_fast.ko` / `nx1_burst_ext.ko`）、`LD_PRELOAD` 写入加速库 `libnx1_burst_qd2.so`、`udev noop` 规则、全区简体中文单指令解锁 |
+| **ARM Cortex-A7** | T-Kernel RTOS | `SLP Entry 6` (`rom.bin`, 11.75 MiB 裸机影像) | **v1.42**：硬件 Tone Curve / CC 矩阵 / Sony-EI & HLG 曝光控制 / OOC+WB1+AWB / 降噪标定 / LSC 旁路 / Log 锐度 LUT / 切模式防闪白 / CAF & PAF 补偿<br>**v1.43 新增**：2D 暗场偏置硬件原地扣除引擎（`0x80153200..0x80154bff` + 邮箱 `0x80154c00`）、Plan A 26 处连拍池与 1-pass RAW 预览内联补丁、`r118b–r121` JPG 后端交接与日志流水线优化 |
 | **ARM Cortex-M4** | HEVC 硬件编码码控固件 | RootFS 内 `/usr/share/hevc/enc_m4.bin` | `rc_min_qp: 6 → 4`（配对 Log/HLG `Cb/Cr QP Offset = -4` 防止 `QP_c < 0` 下溢） |
 
-A9 Linux 与 A7 RTOS 之间通过 **MCB（邮箱控制总线，例如 `0x116b` 消息）** 与共享内存同步拍摄模式、Log 档位、自动 ISO 上限及锐度设置；A9 端编码框架（`mmf`）负责驱动 M4 硬件 HEVC 编码器并封装 MP4 容器。
+A9 Linux 与 A7 RTOS 之间通过 **MCB（邮箱控制总线，例如 `0x116b` 消息）** 与 DDR3 共享邮箱（`0x80154c00`）同步拍摄模式、Log 档位、自动 ISO 上限、锐度及 2D 底噪偏置校准状态；A9 端编码框架（`mmf`）负责驱动 M4 硬件 HEVC 编码器，拍照存储链路通过 `/dev/blk_burst` + `libnx1_burst_qd2.so` + 三个内核模块协同高速落盘。
 
 ---
 
@@ -26,14 +26,14 @@ NX1 官方升级包 `NX1.bin` 采用三星 `SLP\0` 容器格式（含 10 个条�
 | :---: | :--- | :--- | :--- |
 | 1 | `vImage` | 临时升级内核（写入 `uImage` 槽） | **严格不可变**（SHA-256 / CRC / 偏移逐字节锁死） |
 | 2 | `bootloader.bin` | `/dev/mmcblk0boot0` | **严格不可变** |
-| 3 | `uImage` | `/dev/mmcblk0p6`（主 Linux 内核） | **严格不可变** |
+| 3 | `uImage` | `/dev/mmcblk0p6`（主 Linux 内核） | **严格不可变**（v1.43 全部内核扩展均以 RootFS 动态加载 `.ko` 实现） |
 | 4 | `rImage` | `/dev/mmcblk0p13`（独立恢复 Linux） | **严格不可变** |
 | 5 | `devicem4.bin` | `/dev/mmcblk0boot1`（早期设备初始化 M4） | **严格不可变** |
-| **6** | **`rom.bin`** | **`/dev/mmcblk0p7`（A7 RTOS）** | **受 4 道安全门控保护的补丁目标** |
-| **7** | **`rootfs.img`** | **`/dev/mmcblk0p10`（LZOP ext4 RootFS）** | **原位块替换 + SMACK64/权限/inode 完整保留** |
+| **6** | **`rom.bin`** | **`/dev/mmcblk0p7`（A7 RTOS）** | **受 4 道安全门控与 Unicorn/QEMU 回归保护的补丁目标** |
+| **7** | **`rootfs.img`** | **`/dev/mmcblk0p10`（LZOP ext4 RootFS）** | **原位块替换 + SMACK64/权限/inode 完整保留 + `e2fsck=0`** |
 | 8 | `opt.img` | `/dev/mmcblk0p11` | **严格不可变** |
 | 9 | `pcache.list` | `/dev/mmcblk0p12` | **严格不可变** |
-| 10 | `snapshot.img` | `/dev/mmcblk0p9` | 保持基线有效快照一致性 |
+| **10** | **`snapshot.img`** | **`/dev/mmcblk0p9`** | **v1.42**：保持基线有效快照；**v1.43**：仅将首块 `S1SUSPEND` 签名置无效以保证刷机后首次干净冷启动加载新服务与内核模块（其余 599 块原样保留） |
 
 > 保持 Entry 1–5 逐字节不变的意义在于：**即使未来发生用户态或 RTOS 层面的异常，底层 Bootloader、早期 M4 初始化与独立 `rImage` 恢复内核也完全不受破坏**。
 
