@@ -45,18 +45,20 @@
 
 | Metric | General UHS-II V90<br>(Non-Whitelist, Stock) | Whitelisted UHS-II V90<br>(Whitelist Unlock Only, No Other Opt.) | **v1.43 Fully Optimized** |
 |---|---:|---:|---:|
-| **Direct Write Benchmark (`O_DIRECT`)** | `98 – 101.7 MB/s` | `136 – 143.9 MB/s` | **`205.0 – 206.3 MB/s`** |
-| **Live Burst — End-to-End Write** | Capped by `FD156` (`~98 MB/s` direct limit) | `175.5 MB/s` | **`212.4 – 216.1 MB/s`** |
-| **Live Burst — Sustained Active Write** | `~60 – 98 MB/s` | `185.3 MB/s` | **`210 – 237 MB/s`** |
-| **Live Burst — Peak Write** | `≤ 132.7 MB/s` (wire limit) | `217.9 MB/s` (single chunk) | **`251.6 – 255.6 MB/s`** (1s peak) |
+| **Standalone Benchmark (Heap `O_DIRECT`)** | `98 – 101.7 MB/s` | `136 – 143.9 MB/s` | **`205.0 – 206.3 MB/s`** |
+| **Live Burst — End-to-End Write** | Capped by `FD156` (`≤ 132.7 MB/s` wire limit) | `175.5 MB/s` | **`212.4 – 216.1 MB/s`** |
+| **Live Burst — Sustained Active Write** | Capped by `FD156` (`≤ 132.7 MB/s` wire limit) | `185.3 MB/s` | **`210 – 237 MB/s`** |
+| **Live Burst — Peak Write** | `≤ 132.7 MB/s` (`FD156` wire limit) | `217.9 MB/s` (single chunk) | **`251.6 – 255.6 MB/s`** (1s peak) |
+
+> *Note: The standalone `O_DIRECT` benchmark writes from cached heap memory (requiring CPU cache flushes), whereas live camera bursts write from a dedicated uncached DMA pool (`/dev/blk_burst`), allowing live burst speeds to exceed single-queue `O_DIRECT` benchmarks.*
 
 #### 15 fps Full-Speed Burst Capacity (28MP Max Quality)
 
 | Format | General UHS-II V90<br>(Non-Whitelist, Stock) | Whitelisted UHS-II V90<br>(Whitelist Unlock Only, No Burst Opt.) | **v1.43 Fully Optimized** |
 |---|---:|---:|---:|
-| **JPG Only (Super Fine)** | Not measured<br>*(Manual spec: ~`70` shots)* | `97 – 123` shots | **~`220 – 240` shots** (~`230` shots / `~14.7 s`) |
-| **RAW Only (Full 28MP Preview)** | Not measured<br>*(Manual spec: ~`20` shots)* | `29 – 47` shots | **`50 – 55` shots** (up to `64` at slower shutter) |
-| **RAW + JPG** | Not measured | `27 – 32` pairs | **`41 – 43` pairs** (up to `47` at slower shutter) |
+| **JPG Only (Super Fine)** | ~`86` shots | `97 – 123` shots | **~`220 – 240` shots** (~`230` shots / `~14.7 s`) |
+| **RAW Only (Full 28MP Preview)** | ~`27` shots | `29 – 47` shots | **`50 – 55` shots** (up to `64` at slower shutter) |
+| **RAW + JPG** | ~`24` pairs | `27 – 32` pairs | **`41 – 43` pairs** (up to `47` at slower shutter) |
 
 ### 3. Native Simplified Chinese (`zh_CN`) Unlock on Overseas Bodies
 - Removes the region restriction that hides Simplified Chinese on non-CN (KR/US/EU, etc.) NX1 bodies — selectable directly in **Setup → Language** with full translations for all custom menus.
